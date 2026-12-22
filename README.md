@@ -10,13 +10,14 @@ huku enää viestien sekaan.
 > machine. Unofficial, not affiliated with Visma. The docs are in Finnish.
 
 ```mermaid
+%%{init: {"flowchart": {"htmlLabels": false, "padding": 20}, "themeVariables": {"fontFamily": "sans-serif"}}}%%
 flowchart LR
-    W["Wilma&nbsp;<br/>kokeet, viestit&nbsp;<br/>ja lukujärjestys&nbsp;"]
-    T["Wilmaton Wilma&nbsp;<br/>ajaa itsestään&nbsp;<br/>joka päivä&nbsp;"]
-    O["Ollama&nbsp;<br/>tulkitsee viestit&nbsp;<br/>ilman internetiä&nbsp;"]
-    P["🖨️ Lukujärjestys&nbsp;<br/>täyttyy automaattisesti&nbsp;<br/>Wilman tunneista&nbsp;"]
-    C["📱 Lasten kalenteri&nbsp;<br/>kokeet ja poikkeavat menot,&nbsp;<br/>esim. ulkoliikuntaa, ota maila&nbsp;"]
-    V["📅 Vanhempien kalenteri&nbsp;<br/>kokeet ja viesteistä&nbsp;<br/>tehdyt tapahtumat&nbsp;"]
+    W["Wilma<br/>kokeet, viestit<br/>ja lukujärjestys"]
+    T["Wilmaton Wilma<br/>ajaa itsestään<br/>joka päivä"]
+    O["Ollama<br/>tulkitsee viestit<br/>ilman internetiä"]
+    P["🖨️ Lukujärjestys<br/>täyttyy automaattisesti<br/>Wilman tunneista"]
+    C["📱 Lasten kalenteri<br/>kokeet ja poikkeavat menot,<br/>esim. ulkoliikuntaa, ota maila"]
+    V["📅 Vanhempien kalenteri<br/>kokeet ja viesteistä<br/>tehdyt tapahtumat"]
     W --> T
     T <--> O
     T --> P
