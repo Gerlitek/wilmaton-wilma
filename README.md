@@ -6,7 +6,7 @@ huku enää viestien sekaan.
 
 > *In English:* a small macOS tool for parents of Finnish schoolchildren. It reads Wilma (the school messaging system), puts exams and
 > dates from teachers' messages into calendars (yours, and optionally your children's own, without access to their accounts or mail)
-> and prints each child's weekly timetable as a colouring page. Messages are interpreted by a local model and never leave your
+> and prints each child's weekly timetable as a colouring page, filled in automatically from the timetable in Wilma. Messages are interpreted by a local model and never leave your
 > machine. Unofficial, not affiliated with Visma. The docs are in Finnish.
 
 ```mermaid
@@ -43,9 +43,10 @@ omaan kalenteriinsa **ilman pääsyä heidän tiliinsä tai postiinsa**. Kalente
 (esim. "Koe: Matematiikka"), ei viestien alkuperäistä tekstiä. Asennus ja lasten puhelinten vaiheet:
 **[docs/google-kalenteri.md](docs/google-kalenteri.md)**.
 
-**🖨️ Tulostettava lukujärjestys.** Jokaiselle lapselle oma A4: nimi isolla ja mustavalkoinen kuva väritettäväksi (teemat `green`:
-palikkamaailma, `heart`: sydämet ja yksisarviset). Halutessasi mukaan 👕🩳 liikuntatunnit, 🍎 välipalapäivät, ☀️/🌙 aikainen
-vai myöhäinen aamu ja ruokailu.
+**🖨️ Tulostettava lukujärjestys, täytettynä automaattisesti.** Tunnit haetaan suoraan Wilmasta, joten ensi viikon
+lukujärjestystä ei kirjoiteta käsin: yksi komento tekee jokaiselle lapselle valmiin A4:n, jossa on lapsen oikeat tunnit ja
+poikkeukset. Sivulla on nimi isolla ja mustavalkoinen kuva väritettäväksi (teemat `green`: palikkamaailma, `heart`: sydämet ja
+yksisarviset). Halutessasi mukaan 👕🩳 liikuntatunnit, 🍎 välipalapäivät, ☀️/🌙 aikainen vai myöhäinen aamu ja ruokailu.
 
 Kalenteri ja lukujärjestys toimivat erikseen, joten voit ottaa käyttöön vain toisen. Lasten Google-kalenterit ovat valinnainen lisä.
 
