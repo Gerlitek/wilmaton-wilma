@@ -54,8 +54,24 @@ koko ajan (nimi näkyy Google Cloud -logon vieressä).
 .venv/bin/python -m oma_wilma remove-event <tunniste>   poistaa testimerkinnän (tunniste tulostuu ajossa)
 ```
 
-Kalenterin luonti jakaa kalenterin, ja Google lähettää lapsen Gmailiin ilmoituksen. Kuluttajatilillä kalenteri tulee
-puhelimen Kalenteri-sovellukseen, kun jaon hyväksyy (Gmailin ilmoituksen linkistä), mikä onnistuu Family Linkin rajoituksilla. Tee se kerran kummankin lapsen puhelimella.
+## Kalenteri lapsen puhelimeen
+
+Kalenteri on jaettu lapsen Google-tilille, mutta **lapsen tili tilaa sen vasta itse**. Sitä ei voi tehdä lapsen puolesta, eikä
+alle 13-vuotiaan tilillä selaimen Kalenteri toimi (Google sanoo, ettei ikä riitä), joten tilaus tehdään lapsen puhelimella:
+
+1. **Kalenterisovellus.** Puhelimessa pitää olla kalenterisovellus, joka näyttää lapsen Google-tilin kalenterit: Google Kalenteri
+   tai esim. Samsung Calendar. Jos Google Kalenteria ei löydy Family Linkistä (Hallinta > Sovellukset) eikä asennettavaksi,
+   Samsung Calendar riittää.
+2. **Synkronointi päälle:** Asetukset > Tilit > lapsen Google-tili > Tilin synkronointi > **Kalenteri**, ja "Synkronoi nyt".
+3. **Kalenteri näkyviin:** avaa kalenterisovelluksen valikosta kalenterilista (Samsung Calendar: *Hallitse kalentereita*) ja ota
+   `Wilma <etunimi>` käyttöön lapsen tilin alta. Jos sitä ei ole listassa, avaa lapsen Gmailissa Googlen jakoilmoitus tai napauta
+   lapsen puhelimessa tätä linkkiä (Google Kalenteri -sovellus tilaa sen): `https://calendar.google.com/calendar/r?cid=<kalenterin tunnus>`.
+   Tunnus on tiedostossa `data/google_state.json`.
+4. Tee tämä kerran per lapsi. Sen jälkeen uudet tapahtumat tulevat itsestään.
+
+Älä kirjaudu lapsen tilille selaimessa omalla koneellasi tämän takia, ja jos avasit linkin omalla tililläsi, kalenteri tuli sinun
+listaasi: poista tilaus Kalenterin asetuksista (*Poista tilaus*), sisältö säilyy lapsella. Jos et halua kalentereita lainkaan omalle tilillesi,
+jätä `owner_email` tyhjäksi.
 
 **Muistutukset:** tapahtumiin kirjoitetaan muistutukset (esim. edellisenä iltana klo 18), mutta Google voi käyttää
 jaetussa kalenterissa katselijan omaa oletusilmoitusta. Jos testimerkinnän muistutus ei ilmesty lapsen puhelimeen, aseta
