@@ -4,7 +4,7 @@
 > **(1)** puts exams and the dates in teachers' messages into your iCloud calendar, and **(2)** prints each child's weekly
 > timetable as a colouring page. Messages are interpreted locally and never leave your machine. Unofficial; not affiliated
 > with Visma. Optionally the same entries are mirrored to your children's own Google Calendars (shared read-only through a
-> service account, so no access to the children's accounts or mail is needed). The rest of the docs are in Finnish.
+> service account configured in Google Cloud Console, so no access to the children's accounts or mail is needed). The rest of the docs are in Finnish.
 
 Oleelliset Wilmasta kalenteriin ja jääkaapin oveen, niin Wilmaa tarvitsee avata vähemmän. Kaksi toisistaan riippumatonta
 toimintoa, joista voit käyttää vain toista.
@@ -38,7 +38,9 @@ katseluoikeudella lapsen Gmail-osoitteelle. iCloud-kalenterisi päivittyy kuten 
 Kiia = "kiia@example.com"
 ```
 
-Kertaluontoinen asennus (Google Cloud -projekti, Calendar API, palvelutili ja avain Keychainiin; suorat linkit), kokeilu ja muistutusten huomiot: **[docs/google-kalenteri.md](docs/google-kalenteri.md)**.
+Asennus tehdään kertaluontoisesti Google Cloud Consolessa: projekti, Calendar API käyttöön ja palvelutili (IAM & Admin > Service
+Accounts) avaimineen. Palvelutilille ei anneta yhtään IAM-roolia, vaan se saa oikeuden vain niihin kalentereihin, jotka se itse luo,
+ja avain säilytetään Keychainissa. Vaiheet suorine linkkeineen, kokeilu ja muistutusten huomiot: **[docs/google-kalenteri.md](docs/google-kalenteri.md)**.
 Googlelle menevät vain tapahtumien otsikot ja kuvaukset (esim. "Koe: Matematiikka"), ei viestien alkuperäistä tekstiä.
 
 ## 2. Tulostettava lukujärjestys
