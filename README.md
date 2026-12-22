@@ -11,18 +11,20 @@ huku enää viestien sekaan.
 
 ```mermaid
 flowchart LR
-    W["Wilma&emsp;&emsp;<br/>kokeet, viestit&emsp;&emsp;<br/>ja lukujärjestys&emsp;&emsp;"]
-    T["Wilmaton Wilma&emsp;&emsp;<br/>ajaa itsestään&emsp;&emsp;<br/>joka päivä&emsp;&emsp;"]
-    O["Ollama&emsp;&emsp;<br/>tulkitsee viestit&emsp;&emsp;<br/>ilman internetiä&emsp;&emsp;"]
-    P["Lukujärjestys&emsp;&emsp;<br/>täyttyy automaattisesti&emsp;&emsp;<br/>Wilman tunneista&emsp;&emsp;"]
-    C["Lasten kalenteri&emsp;&emsp;<br/>kokeet ja poikkeavat menot,&emsp;&emsp;<br/>esim. ulkoliikuntaa, ota maila&emsp;&emsp;"]
-    V["Vanhempien kalenteri&emsp;&emsp;<br/>kokeet ja viesteistä&emsp;&emsp;<br/>tehdyt tapahtumat&emsp;&emsp;"]
+    W["Wilma<br/>kokeet, viestit,<br/>lukujärjestys"]
+    T["Wilmaton Wilma<br/>ajaa joka päivä<br/>itsestään"]
+    O["Ollama<br/>tulkitsee viestit<br/>ilman internetiä"]
+    P["Lukujärjestys<br/>täyttyy itsestään<br/>Wilman tunneista"]
+    C["Lasten kalenteri<br/>kokeet ja menot,<br/>esim. ota maila"]
+    V["Vanhemman<br/>kalenteri: kokeet<br/>ja viestien asiat"]
     W --> T
     T <--> O
     T --> P
     T --> C
     T --> V
 ```
+
+Lapsen kalenteriin tulevat kokeet ja koulun poikkeavat menot (esim. "ulkoliikuntaa, ota maila"). Vanhemman kalenteriin tulevat samat ja lisäksi Wilman viesteistä tehdyt tapahtumat.
 
 ## Mitä saat
 
