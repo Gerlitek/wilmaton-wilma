@@ -11,14 +11,14 @@ toimintoa, joista voit käyttää vain toista.
 
 ```mermaid
 flowchart LR
-    W[("Wilma<br/>koulun viestit, kokeet,<br/>lukujärjestys")]
-    T["Wilmaton Wilma<br/>pyörii omalla koneellasi"]
-    O{{"Ollama<br/>tulkitsee viestit<br/>paikallisesti"}}
+    W["Wilma&nbsp;<br/>koulun viestit, kokeet,&nbsp;<br/>lukujärjestys&nbsp;"]
+    T["Wilmaton Wilma&nbsp;<br/>pyörii omalla koneellasi&nbsp;"]
+    O["Ollama&nbsp;<br/>tulkitsee viestit&nbsp;<br/>paikallisesti&nbsp;"]
     W -- "vain luku" --> T
     T <--> O
-    T --> A["iCloud-kalenteri<br/>vanhemmalle"]
-    T -. "valinnainen" .-> G["Lasten Google-kalenterit<br/>katseluoikeus"]
-    T --> P["Lukujärjestys PDF:nä<br/>jääkaapin oveen"]
+    T --> A["iCloud-kalenteri&nbsp;<br/>vanhemmalle&nbsp;"]
+    T -. "valinnainen" .-> G["Lasten Google-kalenterit&nbsp;<br/>katseluoikeus&nbsp;"]
+    T --> P["Lukujärjestys PDF:nä&nbsp;<br/>jääkaapin oveen&nbsp;"]
 ```
 
 ## 1. Kokeet ja viestit kalenteriin
