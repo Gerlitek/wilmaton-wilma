@@ -17,6 +17,11 @@ hour = 18                          # muistutuksen kellonaika
 exam_days_before = 2               # kokeen muistutus: montako päivää ennen (kirja kotiin, lukeminen)
 parents_days_before = [1, 3]       # koulun vanhempainillan muistutukset: päiviä ennen (useampi, koska tärkeä)
 
+[google]                           # valinnainen: lasten Google-kalenterit (docs/google-kalenteri.md)
+owner_email = ""                   # sinun osoitteesi: saat lasten kalenterit muokkausoikeudella (tyhjä = et)
+[google.children]                  # etunimi (kuten kalenterissa "Wilma <etunimi>") = lapsen Gmail-osoite; kalenteri jaetaan vain katseluoikeudella
+# Kiia = "kiia@example.com"
+
 [timetable]                        # lukujärjestysten tulostus (scripts/timetable.sh)
 lunch = ""                         # ruokatunnin aika, esim. "11:35-12:00": tähän osuva välitunti näkyy ruokailuna (--breaks)
 support_words = ["tukiopetus", "ryhmäkohtainen tuki"]   # näistä tunnistetaan tukiopetus (--no-support jättää ne pois)

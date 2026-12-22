@@ -20,6 +20,7 @@ from datetime import date, datetime, time
 from .calendars import CALENDAR_PREFIX, verify_owners
 from ..config import ROOT
 from .events import plan_removals
+from . import google_export
 
 STATE = ROOT / "data" / "state.json"
 
@@ -149,17 +150,22 @@ def export_events(events: list[dict], remove_missing: bool = False, today: date 
         _save_event(store, cals[e["calendar"]], state, e)
     for uid in removals:
         _remove_event(store, cals, state, uid)
+    google_export.mirror(events, removals)       # lasten Google-kalenterit (vain config.toml:n [google.children])
     return {"saved": len(events), "removed": len(removals)}
 
 
 def remove_events(uids: list[str]) -> dict[str, int]:
     """Poistaa tämän työkalun luomat tapahtumat tunnisteella (esim. kaksoiskappale). Vain tilassa olevat, vain
-    "Wilma "-kalentereista, ja kukin tarkistetaan (guard_in_calendar). Tuntemattomat tunnisteet ohitetaan."""
+    "Wilma "-kalentereista (myös lasten Google-kalentereista), ja kukin tarkistetaan (guard_in_calendar). Tuntemattomat tunnisteet ohitetaan."""
     state = load_state()
-    known = [u for u in uids if u in state]
+    in_google = google_export.load_state()["events"]
+    known = [u for u in uids if u in state or u in in_google]
     if not known:
         return {"removed": 0, "unknown": len(uids)}
-    store, cals = _open_calendars({state[u]["calendar"] for u in known})
-    for uid in known:
-        _remove_event(store, cals, state, uid)
+    local = [u for u in known if u in state]
+    if local:
+        store, cals = _open_calendars({state[u]["calendar"] for u in local})
+        for uid in local:
+            _remove_event(store, cals, state, uid)
+    google_export.mirror([], known)
     return {"removed": len(known), "unknown": len(uids) - len(known)}

@@ -1,2 +1,4 @@
-# Vain kalenterivientiin (macOS). Haku ja testit toimivat ilman.
+# Kalenterivienti: EventKit (macOS) ja lasten Google-kalenterit (google-auth + requests). Haku ja testit toimivat ilman.
 pyobjc-framework-EventKit
+google-auth
+requests

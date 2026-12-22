@@ -11,7 +11,8 @@ scripts/run.sh [--dry-run]                                 koko putki: kokeet, s
 scripts/schedule.sh on | off | status | test               päivittäinen ajastus (launchd)
 .venv/bin/python -m oma_wilma sync-exams [--dry-run]      kokeet kalentereihin
 .venv/bin/python -m oma_wilma sync-messages [--dry-run]   viestit kalentereihin (--days N, --student X, --again, --explain)
-.venv/bin/python -m oma_wilma remove-event TUNNISTE       poistaa oman tapahtuman ([wilma:...] muistiinpanoissa)
+.venv/bin/python -m oma_wilma remove-event TUNNISTE       poistaa oman tapahtuman ([wilma:...] muistiinpanoissa), myös lasten Google-kalenterista
+.venv/bin/python -m oma_wilma google-test [--dry-run]     testimerkintä lasten Google-kalentereihin (docs/google-kalenteri.md)
 ```
 
 `--dry-run` ei kirjoita mitään; viesteille se kertoo vain määrän. `--again --explain` käsittelee viestit uudelleen ja näyttää, mitä malli
@@ -108,6 +109,7 @@ flowchart TB
 |---|---|---|
 | wilmai / wilma-CLI | Wilma-haku | `npm install` |
 | pyobjc (EventKit) | kalenteriin kirjoitus | `pip install -r requirements.txt` |
+| google-auth, requests | lasten Google-kalenterit (valinnainen) | `pip install -r requirements.txt` |
 | Ollama | viestien tulkinta | ollama.com, `ollama pull gemma4:12b` |
 
 **Ollamasta:** asenna Ollama-sovellus (ollama.com) ja lataa malli kerran: `ollama pull gemma4:12b` (7,7 Gt levyä; testattu 16 Gt:n muistilla). Sovellus pitää

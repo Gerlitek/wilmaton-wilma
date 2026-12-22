@@ -85,8 +85,27 @@ def cmd_remove_event(args) -> int:
     return 0
 
 
+def cmd_google_test(args) -> int:
+    from datetime import date
+    from .calendar_sync import google_export
+    day = date.fromisoformat(args.date) if args.date else date(date.today().year, 12, 24)
+    events = google_export.test_events(day, args.title, args.student)
+    if not events:
+        print("Ei lapsia: lisää config.toml:iin [google.children] (katso docs/google-kalenteri.md).")
+        return 1
+    for e in events:
+        print(f"{e['calendar']}: {e['date']} {e['title']}  [wilma:{e['uid']}]")
+    if args.dry_run:
+        print("KUIVA-AJO, mitään ei kirjoitettu.")
+        return 0
+    google_export.mirror(events)
+    print("Valmis. Poisto: remove-event <tunniste>.")
+    return 0
+
+
 COMMANDS = {"check": cmd_check, "students": cmd_students, "exams": cmd_exams, "raw": cmd_raw,
-            "sync-exams": cmd_sync_exams, "sync-messages": cmd_sync_messages, "remove-event": cmd_remove_event, "timetable": cmd_timetable}
+            "sync-exams": cmd_sync_exams, "sync-messages": cmd_sync_messages, "remove-event": cmd_remove_event, "timetable": cmd_timetable,
+            "google-test": cmd_google_test}
 
 
 # ---------------------------------------------------------------- komentorivi
@@ -150,6 +169,12 @@ def build_parser() -> argparse.ArgumentParser:
 
     remove = sub.add_parser("remove-event", help="poistaa tämän työkalun luoman kalenteritapahtuman tunnisteella (esim. kaksoiskappale)")
     remove.add_argument("uids", nargs="+", help="tunniste, esim. 0123456789abcdef (tapahtuman muistiinpanoissa: [wilma:...])")
+
+    gt = sub.add_parser("google-test", help="testimerkintä lasten Google-kalentereihin (oletus 24.12. 🎅Joulupukki tulee tänään)")
+    gt.add_argument("--date", help="päivä YYYY-MM-DD (oletus tämän vuoden 24.12.)")
+    gt.add_argument("--title", default="🎅Joulupukki tulee tänään")
+    gt.add_argument("--student", help="vain tämä lapsi (etunimi)")
+    gt.add_argument("--dry-run", action="store_true", help="näyttää mitä tehtäisiin, ei kirjoita")
 
     raw = sub.add_parser("raw", help="mikä tahansa wilmai-komento sellaisenaan: oma_wilma raw schedule week")
     raw.add_argument("args", nargs=argparse.REMAINDER)
