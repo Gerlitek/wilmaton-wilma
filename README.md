@@ -11,14 +11,17 @@ huku enää viestien sekaan.
 
 ```mermaid
 flowchart LR
-    W["Wilma&nbsp;<br/>koulun viestit, kokeet,&nbsp;<br/>lukujärjestys&nbsp;"]
-    T["Wilmaton Wilma&nbsp;<br/>pyörii omalla koneellasi&nbsp;"]
-    O["Ollama&nbsp;<br/>tulkitsee viestit&nbsp;<br/>paikallisesti&nbsp;"]
-    W -- "vain luku" --> T
+    W["Wilma&nbsp;<br/>kokeet, viestit&nbsp;<br/>ja lukujärjestys&nbsp;"]
+    T["Wilmaton Wilma&nbsp;<br/>ajaa itsestään&nbsp;<br/>joka päivä&nbsp;"]
+    O["Ollama&nbsp;<br/>tulkitsee viestit&nbsp;<br/>ilman internetiä&nbsp;"]
+    P["🖨️ Lukujärjestys&nbsp;<br/>täyttyy automaattisesti&nbsp;<br/>Wilman tunneista&nbsp;"]
+    C["📱 Lasten kalenteri&nbsp;<br/>kokeet ja poikkeavat menot,&nbsp;<br/>esim. ulkoliikuntaa, ota maila&nbsp;"]
+    V["📅 Vanhempien kalenteri&nbsp;<br/>kokeet ja viesteistä&nbsp;<br/>tehdyt tapahtumat&nbsp;"]
+    W --> T
     T <--> O
-    T --> A["iCloud-kalenteri&nbsp;<br/>vanhemmalle&nbsp;"]
-    T -. "valinnainen" .-> G["Lasten Google-kalenterit&nbsp;<br/>katseluoikeus&nbsp;"]
-    T --> P["Lukujärjestys PDF:nä&nbsp;<br/>jääkaapin oveen&nbsp;"]
+    T --> P
+    T --> C
+    T --> V
 ```
 
 ## Mitä saat
