@@ -10,14 +10,13 @@ huku enää viestien sekaan.
 > machine. Unofficial, not affiliated with Visma. The docs are in Finnish.
 
 ```mermaid
-%%{init: {"flowchart": {"htmlLabels": false, "padding": 20}, "themeVariables": {"fontFamily": "sans-serif"}}}%%
 flowchart LR
-    W["Wilma<br/>kokeet, viestit<br/>ja lukujärjestys"]
-    T["Wilmaton Wilma<br/>ajaa itsestään<br/>joka päivä"]
-    O["Ollama<br/>tulkitsee viestit<br/>ilman internetiä"]
-    P["🖨️ Lukujärjestys<br/>täyttyy automaattisesti<br/>Wilman tunneista"]
-    C["📱 Lasten kalenteri<br/>kokeet ja poikkeavat menot,<br/>esim. ulkoliikuntaa, ota maila"]
-    V["📅 Vanhempien kalenteri<br/>kokeet ja viesteistä<br/>tehdyt tapahtumat"]
+    W["Wilma&emsp;&emsp;<br/>kokeet, viestit&emsp;&emsp;<br/>ja lukujärjestys&emsp;&emsp;"]
+    T["Wilmaton Wilma&emsp;&emsp;<br/>ajaa itsestään&emsp;&emsp;<br/>joka päivä&emsp;&emsp;"]
+    O["Ollama&emsp;&emsp;<br/>tulkitsee viestit&emsp;&emsp;<br/>ilman internetiä&emsp;&emsp;"]
+    P["Lukujärjestys&emsp;&emsp;<br/>täyttyy automaattisesti&emsp;&emsp;<br/>Wilman tunneista&emsp;&emsp;"]
+    C["Lasten kalenteri&emsp;&emsp;<br/>kokeet ja poikkeavat menot,&emsp;&emsp;<br/>esim. ulkoliikuntaa, ota maila&emsp;&emsp;"]
+    V["Vanhempien kalenteri&emsp;&emsp;<br/>kokeet ja viesteistä&emsp;&emsp;<br/>tehdyt tapahtumat&emsp;&emsp;"]
     W --> T
     T <--> O
     T --> P
