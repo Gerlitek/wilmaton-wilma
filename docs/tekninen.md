@@ -4,6 +4,12 @@ Yleiskuva ja käyttöönotto: [README](../README.md). Lukujärjestyksen valinnat
 
 ## Komennot
 
+**Asennus**
+
+```
+scripts/setup.sh [--check]                                 ohjattu asennus (--check: vain tarkistus, ei muutoksia)
+```
+
 **Kalenteri**
 
 ```

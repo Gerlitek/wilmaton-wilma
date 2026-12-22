@@ -61,12 +61,31 @@ Kalenteri ja lukujärjestys toimivat erikseen, joten voit ottaa käyttöön vain
 - **Toisto ei tuplaa.** Tapahtuman tunniste on oppilas, laji ja päivä, joten ajo voi pyöriä päivittäin turvallisesti.
 - **Testattu ilman ulkoisia palveluita.** Testit eivät koske Wilmaan, kalentereihin, Ollamaan, Googleen eikä Chromeen.
 
+## Kenelle tämä on
+
+Tämä on tehty vanhemmalle, joka on kotonaan komentorivillä eikä pelkää ajaa muutamaa komentoa. Se ei ole asenna-ja-klikkaa-sovellus.
+
+- **Tarvitset:** Macin (macOS), terminaalin käytön perusteet, Wilma-tunnukset, [Node.js](https://nodejs.org):n (20.18.1+), Pythonin (3.11+) ja
+  [Ollaman](https://ollama.com). Viestien tulkintamalli vie 7,7 Gt levyä, ja muistia kannattaa olla vähintään 16 Gt.
+- **Aikaa:** perusasennus noin 15 minuuttia (mallin lataus on pisin vaihe). Kalenteri ja lukujärjestys toimivat sen jälkeen itsestään.
+- **Vaativampi lisä:** lasten omat Google-kalenterit vaativat kertaluontoisen asennuksen Google Cloud Consolessa, noin tunnin työn.
+  Ne ovat valinnaiset, eikä muu työkalu tarvitse niitä.
+
 ## Asennus
 
-Tarvitset macOS:n, [Node.js](https://nodejs.org):n (20.18.1+) ja Pythonin (3.11+).
+Ohjattu asennus tarkistaa vaatimukset, asentaa riippuvuudet, kysyy Wilma-tunnukset (salasana menee Keychainiin) ja tarkistaa
+kirjautumisen. Sen voi ajaa uudelleen turvallisesti: jo tehdyt vaiheet ohitetaan.
 
 ```
 git clone https://github.com/Gerlitek/wilmaton-wilma.git && cd wilmaton-wilma
+scripts/setup.sh              ohjattu asennus
+scripts/setup.sh --check      vain tarkistaa tilanteen, ei muuta mitään
+```
+
+<details>
+<summary>Asennus käsin</summary>
+
+```
 npm install
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 cp .env.example .env                # täytä WILMA_TENANT ja WILMA_USERNAME
@@ -76,9 +95,11 @@ security add-generic-password -s wilma -a totp-secret -w       # vain kaksivaihe
 .venv/bin/python -m oma_wilma check                            # toimiiko kirjautuminen
 ```
 
+</details>
+
 ### Kalenteri
 
-1. Asenna [Ollama](https://ollama.com) ja lataa malli: `ollama pull gemma4:12b` (7,7 Gt; testattu 16 Gt:n muistilla).
+1. Asenna [Ollama](https://ollama.com) ja lataa malli (`scripts/setup.sh` tarjoaa latausta; käsin: `ollama pull gemma4:12b`, 7,7 Gt, testattu 16 Gt:n muistilla).
 2. Luo Kalenterit-sovelluksessa (iCloud) jokaiselle lapselle kalenteri `Wilma <etunimi>`.
 3. Kokeile ja ota käyttöön:
 
