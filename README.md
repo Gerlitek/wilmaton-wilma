@@ -1,13 +1,13 @@
 # Wilmaton Wilma
 
-> **Wilma without Wilma:** a small macOS tool for parents that reads Wilma (the Finnish school messaging system). It
-> **(1)** puts exams and the dates in teachers' messages into your iCloud calendar, and **(2)** prints each child's weekly
-> timetable as a colouring page. Messages are interpreted locally and never leave your machine. Unofficial; not affiliated
-> with Visma. Optionally the same entries are mirrored to your children's own Google Calendars (shared read-only through a
-> service account configured in Google Cloud Console, so no access to the children's accounts or mail is needed). The rest of the docs are in Finnish.
+**Wilma ilman Wilmaa.** Kokeet ja opettajien viesteissä kerrotut päivät menevät kalenteriin omia aikojaan, ja lasten
+lukujärjestykset tulostuvat jääkaapin oveen. Wilmaa tarvitsee avata vähemmän, eikä "ensi viikolla luistelu, ota luistimet"
+huku enää viestien sekaan.
 
-Oleelliset Wilmasta kalenteriin ja jääkaapin oveen, niin Wilmaa tarvitsee avata vähemmän. Kaksi toisistaan riippumatonta
-toimintoa, joista voit käyttää vain toista.
+> *In English:* a small macOS tool for parents of Finnish schoolchildren. It reads Wilma (the school messaging system), puts exams and
+> dates from teachers' messages into calendars (yours, and optionally your children's own, without access to their accounts or mail)
+> and prints each child's weekly timetable as a colouring page. Messages are interpreted by a local model and never leave your
+> machine. Unofficial, not affiliated with Visma. The docs are in Finnish.
 
 ```mermaid
 flowchart LR
@@ -21,10 +21,9 @@ flowchart LR
     T --> P["Lukujärjestys PDF:nä&nbsp;<br/>jääkaapin oveen&nbsp;"]
 ```
 
-## 1. Kokeet ja viestit kalenteriin
+## Mitä saat
 
-"Ensi viikolla luistelu, ota luistimet" hukkuu helposti muiden viestien joukkoon. Wilmaton Wilma poimii kokeet ja
-opettajien viesteissä kerrotut päivät iCloud-kalenteriin, yksi kalenteri lasta kohden.
+**📅 Kokeet ja viestit kalenteriin.** Yksi kalenteri lasta kohden, ja jokaiselle asialle oma emoji ja muistutus:
 
 | Kalenterissa näkyy | Muistutus |
 |---|---|
@@ -36,30 +35,30 @@ opettajien viesteissä kerrotut päivät iCloud-kalenteriin, yksi kalenteri last
 
 - Pelkkä "ensi viikolla" liikunnasta sijoitetaan lapsen lukujärjestyksen liikuntapäiville.
 - Usealle sisarukselle tullut sama viesti käsitellään vain kerran.
-- Viestit tulkitsee omalla koneellasi pyörivä tekoäly ([Ollama](https://ollama.com)). Viestin teksti ei lähde koneelta.
 - Tekoäly erehtyy joskus (`⚠️` = epäselvä), joten tarkista tärkeät asiat alkuperäisestä viestistä.
 
-### Lasten omat Google-kalenterit (valinnainen)
+**📱 Lasten omiin puhelimiin.** Jos lapsilla on oma puhelin ja Google-tili (esim. Family Link), samat merkinnät peilataan heidän
+omaan kalenteriinsa **ilman pääsyä heidän tiliinsä tai postiinsa**. Kalenterit omistaa Google Cloudin palvelutili, ja kukin
+`Wilma <etunimi>` jaetaan vain katseluoikeudella lapsen osoitteelle. Googlelle menevät vain tapahtumien otsikot ja kuvaukset
+(esim. "Koe: Matematiikka"), ei viestien alkuperäistä tekstiä. Asennus ja lasten puhelinten vaiheet:
+**[docs/google-kalenteri.md](docs/google-kalenteri.md)**.
 
-Jos lapsilla on oma puhelin ja Google-tili (esim. Family Link), samat merkinnät voi peilata heidän omaan kalenteriinsa **ilman
-pääsyä heidän tiliinsä tai postiinsa**. Kalenterit omistaa Google Cloudin palvelutili, ja kukin `Wilma <etunimi>` jaetaan vain
-katseluoikeudella lapsen Gmail-osoitteelle. iCloud-kalenterisi päivittyy kuten ennenkin.
+**🖨️ Tulostettava lukujärjestys.** Jokaiselle lapselle oma A4: nimi isolla ja mustavalkoinen kuva väritettäväksi (teemat `green`:
+palikkamaailma, `heart`: sydämet ja yksisarviset). Halutessasi mukaan 👕🩳 liikuntatunnit, 🍎 välipalapäivät, ☀️/🌙 aikainen
+vai myöhäinen aamu ja ruokailu.
 
-```
-[google.children]                  # config.toml (ei Gitissä): etunimi = lapsen osoite
-Kiia = "kiia@example.com"
-```
+Kalenteri ja lukujärjestys toimivat erikseen, joten voit ottaa käyttöön vain toisen. Lasten Google-kalenterit ovat valinnainen lisä.
 
-Asennus tehdään kertaluontoisesti Google Cloud Consolessa: projekti, Calendar API käyttöön ja palvelutili (IAM & Admin > Service
-Accounts) avaimineen. Palvelutilille ei anneta yhtään IAM-roolia, vaan se saa oikeuden vain niihin kalentereihin, jotka se itse luo,
-ja avain säilytetään Keychainissa. Vaiheet suorine linkkeineen, kokeilu ja muistutusten huomiot: **[docs/google-kalenteri.md](docs/google-kalenteri.md)**.
-Googlelle menevät vain tapahtumien otsikot ja kuvaukset (esim. "Koe: Matematiikka"), ei viestien alkuperäistä tekstiä.
+## Periaatteet
 
-## 2. Tulostettava lukujärjestys
-
-Jokaiselle lapselle oma A4: nimi isolla ja mustavalkoinen kuva väritettäväksi (teemat `green`: palikkamaailma, `heart`:
-sydämet ja yksisarviset). Halutessasi mukaan 👕🩳 liikuntatunnit, 🍎 välipalapäivät, ☀️/🌙 aikainen vai myöhäinen aamu ja
-ruokailu.
+- **Paikallinen ensin.** Viestit tulkitsee omalla koneellasi pyörivä [Ollama](https://ollama.com), eikä viestin teksti lähde koneelta.
+  Wilmaa vain luetaan.
+- **Pienin mahdollinen oikeus.** Kalenteriin kirjoitetaan vain `Wilma `-alkuisiin kalentereihin. Google-palvelutilillä ei ole yhtään
+  IAM-roolia: se saa oikeuden vain niihin kalentereihin, jotka se itse luo. Salasanat ja avain ovat macOS:n Keychainissa.
+- **Ei väärän lapsen kalenteriin.** Jokainen tapahtuma tarkistetaan oikean lapsen kalenteriin ennen kirjoitusta, ja epäselvässä
+  tapauksessa ajo keskeytyy ennen kuin mitään kirjoitetaan.
+- **Toisto ei tuplaa.** Tapahtuman tunniste on oppilas, laji ja päivä, joten ajo voi pyöriä päivittäin turvallisesti.
+- **Testattu ilman ulkoisia palveluita.** Testit eivät koske Wilmaan, kalentereihin, Ollamaan, Googleen eikä Chromeen.
 
 ## Asennus
 
@@ -88,9 +87,19 @@ scripts/run.sh                vie kokeet ja viestien asiat kalenteriin
 scripts/schedule.sh on        ajo automaattisesti joka päivä klo 16 (off: pois)
 ```
 
-Ajastuksen toiminta, loki ja kellonajan vaihto: [docs/tekninen.md](docs/tekninen.md#ajastus).
+Ajastuksen toiminta, loki ja kellonajan vaihto: [docs/tekninen.md](docs/tekninen.md#ajastus). Wilmaa vain luetaan, mutta
+**viestin avaaminen voi merkitä sen luetuksi**.
 
-Wilmaa vain luetaan, mutta **viestin avaaminen voi merkitä sen luetuksi**.
+**Lasten Google-kalenterit (valinnainen):** lisää `config.toml`:iin lasten osoitteet (ei Gitissä) ja tee kertaluontoinen asennus
+Google Cloud Consolessa (projekti, Calendar API ja palvelutili avaimineen, suorat linkit ohjeessa):
+
+```
+[google.children]                  # etunimi = lapsen osoite
+Kiia = "kiia@example.com"
+```
+
+Sen jälkeen `scripts/run.sh` peilaa samat tapahtumat myös lasten kalentereihin. Kokeile ensin testimerkinnällä:
+`.venv/bin/python -m oma_wilma google-test --dry-run`. Koko ohje: **[docs/google-kalenteri.md](docs/google-kalenteri.md)**.
 
 ### Lukujärjestys
 
