@@ -38,7 +38,7 @@ katseluoikeudella lapsen Gmail-osoitteelle. iCloud-kalenterisi päivittyy kuten 
 Kiia = "kiia@example.com"
 ```
 
-Kertaluontoinen asennus (palvelutili ja avain Keychainiin), kokeilu ja muistutusten huomiot: **[docs/google-kalenteri.md](docs/google-kalenteri.md)**.
+Kertaluontoinen asennus (Google Cloud -projekti, Calendar API, palvelutili ja avain Keychainiin; suorat linkit), kokeilu ja muistutusten huomiot: **[docs/google-kalenteri.md](docs/google-kalenteri.md)**.
 Googlelle menevät vain tapahtumien otsikot ja kuvaukset (esim. "Koe: Matematiikka"), ei viestien alkuperäistä tekstiä.
 
 ## 2. Tulostettava lukujärjestys
