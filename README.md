@@ -4,7 +4,7 @@
 lukujärjestykset tulostuvat jääkaapin oveen. Wilmaa tarvitsee avata vähemmän, eikä "ensi viikolla luistelu, ota luistimet"
 huku enää viestien sekaan.
 
-> *In English:* a small macOS tool for parents of Finnish schoolchildren. It reads Wilma (the school messaging system), puts exams and
+> *In English:* a macOS tool for parents of Finnish schoolchildren. It reads Wilma (the school messaging system), puts exams and
 > dates from teachers' messages into calendars (yours, and optionally your children's own, without access to their accounts or mail)
 > and prints each child's weekly timetable as a colouring page, filled in automatically from the timetable in Wilma. Messages are interpreted by a local model and never leave your
 > machine. Unofficial, not affiliated with Visma. The docs are in Finnish.
